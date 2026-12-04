@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import '../app_text.dart';
 
+// Demo identity is retained across routes, but never persisted to disk.
+class DemoProfileSession {
+  String? name;
+  String? email;
+}
+
 class ProfileScreen extends StatefulWidget {
   final Set<String> favorites;
   final bool english;
-  const ProfileScreen({super.key, required this.favorites, required this.english});
+  final DemoProfileSession session;
+  const ProfileScreen({super.key, required this.favorites, required this.english, required this.session});
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
@@ -13,8 +20,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final TextEditingController _name = TextEditingController();
   final TextEditingController _email = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  String? _displayName;
-  String? _displayEmail;
+  String? get _displayName => widget.session.name;
+  String? get _displayEmail => widget.session.email;
 
   String tr(String ar, String en) => AppText.tr(widget.english, ar, en);
 
@@ -28,16 +35,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void _signIn() {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     setState(() {
-      _displayName = _name.text.trim();
-      _displayEmail = _email.text.trim();
+      widget.session.name = _name.text.trim();
+      widget.session.email = _email.text.trim();
     });
     FocusScope.of(context).unfocus();
   }
 
   void _signOut() {
     setState(() {
-      _displayName = null;
-      _displayEmail = null;
+      widget.session.name = null;
+      widget.session.email = null;
       _name.clear();
       _email.clear();
     });

@@ -27,6 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
   void details(Business b) => Navigator.of(context).push(MaterialPageRoute<void>(
+    settings: const RouteSettings(name: '/details'),
     builder: (_) => DetailsScreen(business: b, favorites: widget.favorites, onFavorite: widget.onFavorite, english: widget.english)));
   @override Widget build(BuildContext context) {
     final t = Theme.of(context);
