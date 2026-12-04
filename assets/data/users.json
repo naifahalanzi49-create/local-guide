@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Sara Ahmed",
+    "role": "Student",
+    "email": "sara@example.com"
+  },
+  {
+    "name": "Omar Ali",
+    "role": "Volunteer",
+    "email": "omar@example.com"
+  },
+  {
+    "name": "Lina Khalid",
+    "role": "Shop owner",
+    "email": "lina@example.com"
+  }
+]

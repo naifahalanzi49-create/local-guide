@@ -1,0 +1,17 @@
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.gradle/
+.idea/
+.vscode/
+local.properties
+key.properties
+*.jks
+*.keystore
+.env
+.env.*
+.firebase/
+*.log
+*service-account*.json
+*.iml
