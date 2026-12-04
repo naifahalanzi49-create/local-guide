@@ -1,4 +1,4 @@
-# Local Guide 3.0 — Riyadh & Al Kharj
+# Local Guide — Riyadh & Al Kharj
 
 New bottom navigation: Explore, Profile, Settings. Switch Arabic/English in Settings, including RTL/LTR and place names. Dark mode toggle. Guest profile (no real accounts). Search, city/category filters, favorites, maps, source links.
 
